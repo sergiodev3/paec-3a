@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encuesta · Cuidémonos</title>
+  <meta name="description" content="Encuesta anónima para la comunidad del plantel.">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="stylesheet" href="/css/formulario.css">
+  <script src="/js/formulario.js" defer></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="index.html">
+        <img class="logo" src="img/logo.svg" alt="" width="40" height="40">
+        <span class="marca__nombre">Cuidémonos</span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="problema.html">El problema</a></li>
+          <li><a href="autocuidado.html">Autocuidado</a></li>
+          <li><a href="formulario.html" aria-current="page">Formulario</a></li>
+          <li><a href="ayuda.html">Ayuda</a></li>
+          <li><a href="la-app.html">La app</a></li>
+          <li><a href="preguntas.html">Preguntas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+
+    <h1>Encuesta anónima</h1>
+    <p>Contesta en un minuto. Con las respuestas de todo el grupo llenaremos la tabla de la página <a href="problema.html">El problema</a>.</p>
+
+    <aside class="aviso aviso--urgente">
+      <p><strong>Esto no es una línea de ayuda ni un reporte.</strong> Si estás en peligro, llama ahora: consulta los <a href="ayuda.html">números de ayuda</a>. Si sufres acoso, cuéntaselo a dirección u orientación educativa.</p>
+    </aside>
+
+    <aside class="aviso">
+      <p><strong>Tu privacidad.</strong> No pedimos tu nombre. No escribas nombres, teléfonos ni descripciones de personas. Tus respuestas se envían al servidor del proyecto y solo el equipo administrador puede consultarlas, en conjunto, para hacer gráficas.</p>
+    </aside>
+
+    <section aria-labelledby="t-contesta">
+      <h2 id="t-contesta">Contesta la encuesta</h2>
+
+      <form id="form-encuesta" class="formulario" novalidate>
+
+        <fieldset>
+          <legend>Sobre ti</legend>
+
+          <div class="campo">
+            <label for="semestre">Semestre que cursas</label>
+            <select id="semestre" name="semestre" aria-describedby="err-semestre" required>
+              <option value="">Elige una opción</option>
+              <option value="1">Primero</option>
+              <option value="2">Segundo</option>
+              <option value="3">Tercero</option>
+              <option value="4">Cuarto</option>
+              <option value="5">Quinto</option>
+              <option value="6">Sexto</option>
+            </select>
+            <p class="error" id="err-semestre" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="traslado">¿Cómo llegas al plantel?</label>
+            <select id="traslado" name="traslado" aria-describedby="err-traslado" required>
+              <option value="">Elige una opción</option>
+              <option value="a-pie">A pie</option>
+              <option value="transporte-publico">Transporte público</option>
+              <option value="vehiculo">Vehículo particular</option>
+              <option value="bicicleta">Bicicleta</option>
+              <option value="otro">Otro</option>
+            </select>
+            <p class="error" id="err-traslado" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="momento">¿En qué momento sientes más riesgo?</label>
+            <select id="momento" name="momento" aria-describedby="err-momento" required>
+              <option value="">Elige una opción</option>
+              <option value="entrada">Al entrar</option>
+              <option value="salida">Al salir</option>
+              <option value="ambos">En ambos</option>
+              <option value="ninguno">En ninguno</option>
+            </select>
+            <p class="error" id="err-momento" hidden></p>
+          </div>
+        </fieldset>
+
+        <fieldset aria-describedby="err-miedo">
+          <legend>¿Has sentido miedo al llegar o salir del plantel?</legend>
+          <div class="opciones">
+            <label><input type="radio" name="miedo" value="si"> Sí</label>
+            <label><input type="radio" name="miedo" value="no"> No</label>
+          </div>
+          <p class="error" id="err-miedo" hidden></p>
+        </fieldset>
+
+        <fieldset aria-describedby="err-conoceIncidente">
+          <legend>¿Conoces a alguien a quien hayan robado o agredido cerca del plantel?</legend>
+          <div class="opciones">
+            <label><input type="radio" name="conoceIncidente" value="si"> Sí</label>
+            <label><input type="radio" name="conoceIncidente" value="no"> No</label>
+          </div>
+          <p class="error" id="err-conoceIncidente" hidden></p>
+        </fieldset>
+
+        <fieldset aria-describedby="err-sabeNumero">
+          <legend>¿Sabes a qué número llamar en una emergencia?</legend>
+          <div class="opciones">
+            <label><input type="radio" name="sabeNumero" value="si"> Sí</label>
+            <label><input type="radio" name="sabeNumero" value="no"> No</label>
+          </div>
+          <p class="error" id="err-sabeNumero" hidden></p>
+        </fieldset>
+
+        <div class="campo">
+          <label for="comentario">¿Qué ayudaría a que el camino sea más seguro? (opcional)</label>
+          <textarea id="comentario" name="comentario" rows="3" maxlength="200" aria-describedby="ayuda-comentario err-comentario"></textarea>
+          <p class="contador" id="ayuda-comentario">No escribas nombres ni teléfonos. <span id="contador">0 / 200</span></p>
+          <p class="error" id="err-comentario" hidden></p>
+        </div>
+
+        <p><button class="btn btn--primario" type="submit">Guardar mi respuesta</button></p>
+      </form>
+
+      <p id="estado" class="estado" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Proyecto PAEC · Técnico en Programación · Tercer semestre. Encuesta anónima: no guarda datos personales.</p>
+      <p><a href="ayuda.html">Números de ayuda</a> · <a href="/login.html">Acceso administrador</a></p>
+    </div>
+  </footer>
+</body>
+</html>

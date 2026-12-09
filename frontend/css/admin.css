@@ -1,0 +1,55 @@
+/* ==========================================================================
+   admin.css · Estilos de login.html y de la vista admin
+   ========================================================================== */
+
+.login { max-width: 26rem; }
+.formulario input[type="text"],
+.formulario input[type="password"],
+.formulario input[type="date"] {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #4b5563;
+  border-radius: 6px;
+  background: #fff;
+  color: #111;
+}
+
+.admin-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.admin-barra h1 { margin: 0; }
+
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem 1rem;
+  padding: 1.25rem;
+}
+.filtros .campo { margin: 0; }
+.filtros select { max-width: none; }
+.filtros__acciones { grid-column: 1 / -1; }
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+.indicador { text-align: center; }
+.indicador__valor { display: block; font-size: 2.2rem; font-weight: 700; color: var(--titulo); }
+.indicador__texto { color: var(--suave); font-size: 0.9rem; }
+
+.graficas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 1.25rem;
+}
+.grafica h3 { font-size: 1rem; }
+.grafica__lienzo { position: relative; height: 16rem; }
+
+.vacio { color: var(--suave); font-style: italic; }

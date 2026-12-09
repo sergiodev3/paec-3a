@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio · Cuidémonos</title>
+  <meta name="description" content="Información, consejos de autocuidado y números de ayuda para la comunidad del plantel.">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="index.html">
+        <img class="logo" src="img/logo.svg" alt="" width="40" height="40">
+        <span class="marca__nombre">Cuidémonos</span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="problema.html">El problema</a></li>
+          <li><a href="autocuidado.html">Autocuidado</a></li>
+ 	  <li><a href="formulario.html">Formulario</a></li>
+          <li><a href="ayuda.html">Ayuda</a></li>
+          <li><a href="la-app.html">La app</a></li>
+          <li><a href="preguntas.html">Preguntas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+
+    <section class="presentacion">
+      <h1>Cuidémonos en la entrada y en la salida</h1>
+      <p>Información, consejos y números de ayuda para que la comunidad de nuestro plantel llegue y regrese a casa con bien.</p>
+      <p>
+        <a class="btn btn--primario" href="autocuidado.html">Ver consejos de autocuidado</a>
+        <a class="btn btn--alerta" href="ayuda.html">Números de ayuda</a>
+      </p>
+    </section>
+
+    <section aria-labelledby="titulo-contenido">
+      <h2 id="titulo-contenido">Qué encontrarás aquí</h2>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <h3>El problema</h3>
+          <p>Qué pasa alrededor del plantel en los horarios de entrada y salida, y por qué nos importa.</p>
+          <p><a class="btn" href="problema.html">Conocer el problema</a></p>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Autocuidado</h3>
+          <p>Consejos prácticos para el camino, y qué hacer si sufres acoso o ves que le pasa a alguien.</p>
+          <p><a class="btn" href="autocuidado.html">Ver consejos</a></p>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Ayuda</h3>
+          <p>A quién llamar en una emergencia y qué decir cuando te contesten.</p>
+          <p><a class="btn" href="ayuda.html">Ver números</a></p>
+        </article>
+
+        <article class="tarjeta">
+          <h3>La app que viene</h3>
+          <p>Un proyecto de quinto semestre convertirá estas ideas en una aplicación web.</p>
+          <p><a class="btn" href="la-app.html">Ver qué hará</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-proyecto">
+      <h2 id="titulo-proyecto">Sobre este proyecto</h2>
+      <p>Este sitio lo hacemos alumnos de tercer semestre de Técnico en Programación. Es solo informativo: no tiene cuentas, no pide datos y no guarda nada.</p>
+      <p>Va de la mano con un proyecto de quinto semestre que construirá una aplicación para reportar incidentes, pedir ayuda y organizar grupos para caminar acompañados.</p>
+    </section>
+
+    <aside class="aviso aviso--urgente">
+      <p><strong>Si estás en peligro, llama de inmediato.</strong> Consulta los <a href="ayuda.html">números de ayuda</a>.</p>
+    </aside>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Proyecto PAEC · Técnico en Programación · Tercer semestre. Sitio informativo: no guarda datos personales.</p>
+      <p><a href="ayuda.html">Números de ayuda</a></p>
+    </div>
+  </footer>
+</body>
+</html>

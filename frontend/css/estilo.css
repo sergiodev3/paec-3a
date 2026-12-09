@@ -1,0 +1,140 @@
+/* ==========================================================
+   estilos.css · "Cuidémonos" · DISEÑO 3 (terminal oscura)
+   Mismo HTML. En escritorio el menú pasa a barra lateral.
+   Mobile first.
+   ========================================================== */
+:root{
+  --fondo:#0b0f14; --panel:#121a24; --barra:#1b2330; --linea:#223044;
+  --texto:#d6e2f0; --suave:#8a9bb0;
+  --neon:#39ff88; --cian:#4dd9ff; --alerta:#ff4d5e; --ambar:#ffc857;
+  --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --lateral:260px;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:1.0625rem/1.7 var(--sans);color:var(--texto);background:var(--fondo);
+  background-image:linear-gradient(rgba(57,255,136,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(57,255,136,.045) 1px,transparent 1px);
+  background-size:36px 36px;background-attachment:fixed}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--mono);line-height:1.2;margin:0 0 .8rem}
+h1{font-size:clamp(1.7rem,6vw,2.6rem);color:#fff}
+h1::before{content:"> ";color:var(--neon)}
+h1::after{content:"_";color:var(--neon);animation:parpadeo 1s steps(1) infinite}
+h2{font-size:1.35rem;color:var(--neon)}
+h2::before{content:"## ";color:var(--suave)}
+h3{font-size:1.1rem;color:var(--cian)}
+h3::before{content:"// ";color:var(--suave)}
+p,ul,ol,dl{margin:0 0 1rem}
+main p,main li{max-width:68ch}
+li::marker{color:var(--neon)}
+a{color:var(--cian);text-underline-offset:.2em}
+a:hover{color:var(--neon)}
+@keyframes parpadeo{50%{opacity:0}}
+
+/* Estructura */
+.contenedor{width:min(100% - 2rem,70rem);margin-inline:auto}
+main{padding-block:1.5rem 1rem}
+main>section,main>aside{margin-top:2.5rem}
+
+/* Encabezado / barra lateral */
+.encabezado{background:rgba(11,15,20,.96);border-bottom:1px solid var(--neon)}
+.encabezado .contenedor{display:flex;flex-direction:column;gap:.4rem;padding-block:.8rem .3rem}
+.marca{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.marca__nombre{font:700 1.25rem var(--mono);color:var(--neon);text-shadow:0 0 12px rgba(57,255,136,.55)}
+.menu ul{display:flex;gap:.25rem;margin:0;padding:0 0 .3rem;list-style:none;overflow-x:auto}
+.menu li{margin:0}
+.menu a{display:flex;align-items:center;min-height:44px;padding:0 .8rem;border-radius:6px;color:var(--suave);font:600 .95rem var(--mono);text-decoration:none;white-space:nowrap}
+.menu a::before{content:"./";margin-right:.15rem;color:var(--linea)}
+.menu a:hover{color:#fff;background:var(--barra)}
+.menu a[aria-current="page"]{color:var(--neon);background:rgba(57,255,136,.1);box-shadow:inset 3px 0 0 var(--neon)}
+.menu a[aria-current="page"]::before{content:">";color:var(--neon)}
+
+/* Portada */
+.presentacion{padding:1.6rem 1.3rem;background:rgba(18,26,36,.9);border:1px dashed var(--neon);border-radius:.6rem;box-shadow:0 0 30px -12px var(--neon)}
+.presentacion p{font-size:1.15rem;color:var(--suave)}
+.presentacion p:last-child{margin-bottom:0}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0 .5rem .5rem 0;padding:.5rem 1.1rem;border:1px solid var(--neon);border-radius:6px;background:transparent;color:var(--neon);font:700 .95rem var(--mono);text-decoration:none;cursor:pointer;transition:background-color .15s,box-shadow .15s,color .15s}
+.btn:hover{background:rgba(57,255,136,.14);color:var(--neon);box-shadow:0 0 14px -2px var(--neon)}
+.btn--primario{background:var(--neon);color:var(--fondo)}
+.btn--primario:hover{background:#7dffb0;color:var(--fondo)}
+.btn--alerta{background:var(--alerta);border-color:var(--alerta);color:var(--fondo)}
+.btn--alerta:hover{background:#ff7683;color:var(--fondo);box-shadow:0 0 18px -2px var(--alerta)}
+
+/* Tarjetas como ventanas de terminal */
+.rejilla{display:grid;gap:1.25rem}
+.tarjeta{padding:0 1.3rem 1.2rem;background:var(--panel);border:1px solid var(--linea);border-radius:.6rem;overflow:hidden}
+.tarjeta::before{content:"";display:block;height:30px;margin:0 -1.3rem 1.1rem;background:
+  radial-gradient(circle at 18px 15px,#ff5f56 5px,transparent 6px),
+  radial-gradient(circle at 38px 15px,#ffbd2e 5px,transparent 6px),
+  radial-gradient(circle at 58px 15px,#27c93f 5px,transparent 6px),var(--barra)}
+.tarjeta>:last-child{margin-bottom:0}
+.tarjeta ul{padding-left:1.2rem}
+.etiqueta{display:inline-block;margin-bottom:.5rem;padding:.05rem .6rem;border:1px solid var(--ambar);border-radius:4px;color:var(--ambar);font:700 .75rem var(--mono);text-transform:uppercase;letter-spacing:.06em}
+
+/* Maquetas */
+.maqueta{margin:.5rem 0 1rem;padding:.8rem;background:var(--fondo);border:1px solid var(--linea);border-radius:.5rem}
+.maqueta img{width:100%;max-width:10rem;margin-inline:auto}
+.maqueta figcaption{margin-top:.4rem;text-align:center;font:.8rem var(--mono);color:var(--suave)}
+
+/* Avisos */
+.aviso{padding:.9rem 1.1rem;background:#1c1a10;border-left:4px solid var(--ambar);border-radius:0 .5rem .5rem 0}
+.aviso p{margin:0}
+main>.aviso{margin-block:1.5rem 0}
+.aviso--urgente{background:#2a1015;border-left-color:var(--alerta)}
+
+/* Preguntas y glosario */
+details{margin-bottom:.7rem;background:var(--panel);border:1px solid var(--linea);border-radius:.5rem}
+summary{display:flex;align-items:center;min-height:48px;padding:0 1rem;font:700 1rem var(--mono);color:#fff;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";margin-right:.6rem;color:var(--neon)}
+details[open] summary{color:var(--neon)}
+details[open] summary::before{content:"▾"}
+details p{padding:0 1rem;color:var(--suave)}
+.glosario dt{margin-top:1rem;font:700 1rem var(--mono);color:var(--cian)}
+.glosario dt::before{content:"$ ";color:var(--neon)}
+.glosario dd{margin:0;padding-left:1rem;border-left:2px solid var(--linea);color:var(--suave)}
+
+/* Ayuda y tablas */
+.acciones-alerta{max-width:34rem}
+.acciones-alerta p{margin-bottom:.8rem}
+.acciones-alerta .btn{display:flex;width:100%;margin:0}
+.acciones-alerta .btn--alerta{min-height:7rem;font-size:1.5rem;border-radius:.8rem;box-shadow:0 0 28px -4px var(--alerta)}
+.acciones-alerta .btn--alerta:active{transform:scale(.98)}
+.acciones-alerta .btn--primario{min-height:3.5rem;font-size:1.15rem}
+.tabla-contenedor{margin-top:1rem;overflow-x:auto;background:var(--panel);border:1px solid var(--linea);border-radius:.5rem}
+.tabla{width:100%;min-width:34rem;border-collapse:collapse}
+.tabla caption{padding:.7rem 1rem;text-align:left;font:700 .85rem var(--mono);color:var(--suave)}
+.tabla th,.tabla td{padding:.7rem 1rem;text-align:left;vertical-align:top;border-top:1px solid var(--linea)}
+.tabla thead th{background:var(--barra);color:var(--neon);font:700 .9rem var(--mono);border-top:0}
+.tabla tbody tr:nth-child(even){background:rgba(255,255,255,.03)}
+
+/* Pie */
+.pie{margin-top:3rem;padding-block:1.5rem;background:var(--panel);border-top:1px solid var(--linea);color:var(--suave);font:.9rem var(--mono)}
+.pie p{margin:0 0 .4rem}
+.pie p:first-child::before{content:"© ";color:var(--neon)}
+
+/* Accesibilidad */
+.salto{position:absolute;left:1rem;top:-4rem;z-index:20;padding:.7rem 1rem;background:var(--neon);color:var(--fondo);font:700 1rem var(--mono);border-radius:0 0 .4rem .4rem}
+.salto:focus{top:0}
+:focus-visible{outline:2px solid var(--cian);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Responsivo */
+@media (min-width:768px){
+  body{font-size:1.125rem}
+  .menu ul{flex-wrap:wrap;overflow-x:visible}
+  .presentacion{padding:2.5rem 2.2rem}
+  .rejilla{grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+}
+/* Escritorio: menú lateral fijo */
+@media (min-width:1000px){
+  .encabezado{position:fixed;inset:0 auto 0 0;width:var(--lateral);border-bottom:0;border-right:1px solid var(--neon);overflow-y:auto}
+  .encabezado .contenedor{width:auto;margin:0;padding:1.5rem 1rem}
+  .marca{margin-bottom:1.2rem}
+  .menu ul{flex-direction:column;gap:.3rem;padding:0}
+  main.contenedor{width:auto;max-width:62rem;margin:0 0 0 var(--lateral);padding:3rem 3.5rem 1rem}
+  .pie{margin-left:var(--lateral)}
+  .pie .contenedor{width:auto;margin:0;padding-inline:3.5rem;display:flex;justify-content:space-between;gap:1rem}
+}

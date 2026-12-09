@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel admin · Cuidémonos</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="stylesheet" href="/css/formulario.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <!-- Chart.js desde CDN (requiere internet). Versión fija para que no cambie sola. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="/index.html">
+        <img class="logo" src="/img/logo.svg" alt="" width="40" height="40">
+        <span class="marca__nombre">Cuidémonos · Admin</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+    <div class="admin-barra">
+      <h1>Resultados de la encuesta</h1>
+      <button class="btn" type="button" id="btn-salir">Cerrar sesión</button>
+    </div>
+
+    <section aria-labelledby="t-filtros">
+      <h2 id="t-filtros">Filtros</h2>
+      <form id="form-filtros" class="formulario tarjeta filtros">
+        <div class="campo">
+          <label for="f-semestre">Semestre</label>
+          <select id="f-semestre" name="semestre">
+            <option value="">Todos</option>
+            <option value="1">Primero</option>
+            <option value="2">Segundo</option>
+            <option value="3">Tercero</option>
+            <option value="4">Cuarto</option>
+            <option value="5">Quinto</option>
+            <option value="6">Sexto</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="f-traslado">Traslado</label>
+          <select id="f-traslado" name="traslado">
+            <option value="">Todos</option>
+            <option value="a-pie">A pie</option>
+            <option value="transporte-publico">Transporte público</option>
+            <option value="vehiculo">Vehículo particular</option>
+            <option value="bicicleta">Bicicleta</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="f-momento">Momento de riesgo</label>
+          <select id="f-momento" name="momento">
+            <option value="">Todos</option>
+            <option value="entrada">Al entrar</option>
+            <option value="salida">Al salir</option>
+            <option value="ambos">En ambos</option>
+            <option value="ninguno">En ninguno</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="f-miedo">Ha sentido miedo</label>
+          <select id="f-miedo" name="miedo">
+            <option value="">Todos</option>
+            <option value="si">Sí</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="f-conoceIncidente">Conoce incidente</label>
+          <select id="f-conoceIncidente" name="conoceIncidente">
+            <option value="">Todos</option>
+            <option value="si">Sí</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="f-sabeNumero">Sabe número</label>
+          <select id="f-sabeNumero" name="sabeNumero">
+            <option value="">Todos</option>
+            <option value="si">Sí</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="f-desde">Desde</label>
+          <input id="f-desde" name="desde" type="date">
+        </div>
+        <div class="campo">
+          <label for="f-hasta">Hasta</label>
+          <input id="f-hasta" name="hasta" type="date">
+        </div>
+        <div class="filtros__acciones">
+          <button class="btn btn--primario" type="submit">Aplicar filtros</button>
+          <button class="btn" type="reset">Limpiar</button>
+          <button class="btn" type="button" id="btn-descargar">Descargar JSON</button>
+        </div>
+      </form>
+      <p id="estado" class="estado" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="t-indicadores">
+      <h2 id="t-indicadores">Indicadores</h2>
+      <div class="indicadores">
+        <div class="tarjeta indicador"><span class="indicador__valor" id="k-total">0</span><span class="indicador__texto">respuestas</span></div>
+        <div class="tarjeta indicador"><span class="indicador__valor" id="k-miedo">0%</span><span class="indicador__texto">ha sentido miedo</span></div>
+        <div class="tarjeta indicador"><span class="indicador__valor" id="k-incidente">0%</span><span class="indicador__texto">conoce un incidente</span></div>
+        <div class="tarjeta indicador"><span class="indicador__valor" id="k-numero">0%</span><span class="indicador__texto">sabe a qué número llamar</span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-graficas">
+      <h2 id="t-graficas">Gráficas</h2>
+      <div class="graficas">
+        <figure class="tarjeta grafica">
+          <h3>Preguntas de sí / no</h3>
+          <div class="grafica__lienzo"><canvas id="g-sino" role="img" aria-label="Porcentaje de sí y no por pregunta"></canvas></div>
+        </figure>
+        <figure class="tarjeta grafica">
+          <h3>Respuestas por semestre</h3>
+          <div class="grafica__lienzo"><canvas id="g-semestre" role="img" aria-label="Respuestas por semestre"></canvas></div>
+        </figure>
+        <figure class="tarjeta grafica">
+          <h3>¿Cómo llegan al plantel?</h3>
+          <div class="grafica__lienzo"><canvas id="g-traslado" role="img" aria-label="Respuestas por forma de traslado"></canvas></div>
+        </figure>
+        <figure class="tarjeta grafica">
+          <h3>¿Cuándo sienten más riesgo?</h3>
+          <div class="grafica__lienzo"><canvas id="g-momento" role="img" aria-label="Respuestas por momento de riesgo"></canvas></div>
+        </figure>
+      </div>
+
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <caption>Resumen en tabla (mismos datos que las gráficas)</caption>
+          <thead>
+            <tr><th scope="col">Pregunta</th><th scope="col">Sí</th><th scope="col">No</th></tr>
+          </thead>
+          <tbody id="cuerpo-resumen"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-respuestas">
+      <h2 id="t-respuestas">Respuestas (<span id="total-tabla">0</span>)</h2>
+      <div class="tabla-contenedor">
+        <table class="tabla" id="tabla-respuestas">
+          <caption>Respuestas que cumplen los filtros, de la más reciente a la más antigua</caption>
+          <thead>
+            <tr>
+              <th scope="col">Fecha</th>
+              <th scope="col">Sem.</th>
+              <th scope="col">Traslado</th>
+              <th scope="col">Momento</th>
+              <th scope="col">Miedo</th>
+              <th scope="col">Conoce incidente</th>
+              <th scope="col">Sabe número</th>
+              <th scope="col">Comentario</th>
+              <th scope="col">Quitar</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-respuestas"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
